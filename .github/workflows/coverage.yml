@@ -1,0 +1,67 @@
+name: Coverage
+
+# The whole fork gated at 100 on statements, the one measure Go's cover tool
+# reports, for every file and for the total.
+#
+# The test target existed in the Makefile and nothing ever called it, so the Go
+# tests had not run in CI at all. This runs them with a profile and gates it;
+# a package with no test is in the profile at 0 and fails rather than being
+# skipped. Red from the first run on purpose.
+#
+# cancel-in-progress is off: a cancelled gate run is a silent pass.
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  coverage:
+    name: Go at 100
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test the coverage gate
+        run: python3 ci/test_check_coverage.py
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Tests under coverage
+        run: go test ./... -covermode=count -coverprofile=coverage.out
+
+      # Runs even when the tests failed: a missing or partial profile is itself a
+      # failed gate, and the message says which file is short.
+      - name: Gate coverage at 100
+        if: always()
+        run: |
+          set -o pipefail
+          python3 ci/check-coverage.py --report coverage.out 2>&1 | tee coverage-gate.txt
+
+      - name: Coverage summary
+        if: always()
+        run: |
+          {
+            echo '### Coverage'
+            echo
+            echo '```'
+            cat coverage-gate.txt 2>/dev/null || echo 'the gate did not run'
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
