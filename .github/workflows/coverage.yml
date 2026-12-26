@@ -18,7 +18,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -65,3 +65,23 @@ jobs:
             cat coverage-gate.txt 2>/dev/null || echo 'the gate did not run'
             echo '```'
           } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Record this run's coverage in the repository
+        # The history lives where the work does. Go's profile counts statement blocks, so the
+        # appender expands each block over the lines it spans, which is the same expansion
+        # `go tool cover -html` draws, and records both the line and statement figures.
+        if: always() && github.event_name != 'pull_request'
+        run: |
+          test -f coverage.out || { echo "no cover profile found, so nothing was recorded"; exit 1; }
+          python3 ci/coverage_point.py --go-profile coverage.out
+          git config user.name irvan-putra
+          git config user.email irvan.putra@gmail.com
+          git add coverage-history.json
+          if git diff --cached --quiet; then echo "this run is already recorded"; exit 0; fi
+          git commit -q -m "chore: record this run's coverage"
+          if git push -q; then echo pushed; exit 0; fi
+          git fetch -q origin main
+          git checkout -q origin/main -- coverage-history.json
+          python3 ci/coverage_point.py --go-profile coverage.out
+          git add coverage-history.json
+          git commit -q -m "chore: record this run's coverage" || true
+          git push
