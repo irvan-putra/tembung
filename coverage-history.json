@@ -1,53 +1,65 @@
 {
-  "started": "2026-12-26",
-  "points": [
-    {
-      "run_id": "51951168125",
-      "run_at": "2026-12-26T13:09:15Z",
-      "statements": 29.96,
-      "statements_covered": 3302,
-      "statements_total": 11020,
-      "branches": null,
-      "functions": null,
-      "lines": 69.62,
-      "lines_covered": 692,
-      "lines_total": 994
-    },
-    {
-      "run_id": "52072035953",
-      "run_at": "2026-12-27T06:59:35Z",
-      "statements": 29.97,
-      "statements_covered": 3303,
-      "statements_total": 11020,
-      "branches": null,
-      "functions": null,
-      "lines": 69.62,
-      "lines_covered": 692,
-      "lines_total": 994
-    },
-    {
-      "run_id": "52090501242",
-      "run_at": "2026-12-27T09:51:12Z",
-      "statements": 29.97,
-      "statements_covered": 3303,
-      "statements_total": 11020,
-      "branches": null,
-      "functions": null,
-      "lines": 69.62,
-      "lines_covered": 692,
-      "lines_total": 994
-    },
-    {
-      "run_id": "52229139137",
-      "run_at": "2026-12-28T05:24:39Z",
-      "statements": 29.96,
-      "statements_covered": 3302,
-      "statements_total": 11020,
-      "branches": null,
-      "functions": null,
-      "lines": 69.62,
-      "lines_covered": 692,
-      "lines_total": 994
-    }
-  ]
+ "started": "2026-12-26",
+ "points": [
+  {
+   "run_id": "51951168125",
+   "run_at": "2026-12-26T13:09:15Z",
+   "statements": 29.96,
+   "statements_covered": 3302,
+   "statements_total": 11020,
+   "branches": null,
+   "functions": null,
+   "lines": 69.62,
+   "lines_covered": 692,
+   "lines_total": 994
+  },
+  {
+   "run_id": "52072035953",
+   "run_at": "2026-12-27T06:59:35Z",
+   "statements": 29.97,
+   "statements_covered": 3303,
+   "statements_total": 11020,
+   "branches": null,
+   "functions": null,
+   "lines": 69.62,
+   "lines_covered": 692,
+   "lines_total": 994
+  },
+  {
+   "run_id": "52090501242",
+   "run_at": "2026-12-27T09:51:12Z",
+   "statements": 29.97,
+   "statements_covered": 3303,
+   "statements_total": 11020,
+   "branches": null,
+   "functions": null,
+   "lines": 69.62,
+   "lines_covered": 692,
+   "lines_total": 994
+  },
+  {
+   "run_id": "52229139137",
+   "run_at": "2026-12-28T05:24:39Z",
+   "statements": 29.96,
+   "statements_covered": 3302,
+   "statements_total": 11020,
+   "branches": null,
+   "functions": null,
+   "lines": 69.62,
+   "lines_covered": 692,
+   "lines_total": 994
+  },
+  {
+   "run_id": "52246160770",
+   "run_at": "2026-12-28T07:16:34Z",
+   "statements": 29.96,
+   "statements_covered": 3302,
+   "statements_total": 11020,
+   "branches": null,
+   "functions": null,
+   "lines": 69.62,
+   "lines_covered": 692,
+   "lines_total": 994
+  }
+ ]
 }
