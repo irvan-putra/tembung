@@ -119,3 +119,7 @@ An unknown project gives `404` with `{"error": "project not found"}`.
 Pelokalan is open source software under the [MIT License](LICENSE). Its source code is available at
 [github.com/BlankOn/pelokalan](https://github.com/BlankOn/pelokalan). Bug reports, suggestions and code
 contributions are very welcome.
+
+## Roadmap
+
+- [#1 Bring the Go packages to 100 statements](https://github.com/irvan-putra/tembung/issues/1)
